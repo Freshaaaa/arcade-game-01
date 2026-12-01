@@ -25,6 +25,7 @@ installInput();
 const params = new URLSearchParams(window.location.search);
 const shot = params.get('shot');
 const world = newWorld(20261201);
+window.__vh = world; // debug hook for playtests: read state, never written by the page
 let paused = false;
 
 if (shot) {

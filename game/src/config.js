@@ -23,36 +23,36 @@ export const BULLET = {
 export const ASTEROID = {
   // size tiers: [radius, hp, score, ore drops]
   tiers: [
-    { r: 14, hp: 1, score: 25, ore: 1 },
-    { r: 24, hp: 2, score: 50, ore: 2 },
-    { r: 38, hp: 3, score: 100, ore: 3 },
+    { r: 14, hp: 1, score: 40, ore: 2 },
+    { r: 24, hp: 2, score: 80, ore: 3 },
+    { r: 38, hp: 3, score: 150, ore: 4 },
   ],
-  baseSpeed: 40,
-  speedPerWave: 6,
-  maxSpeed: 150,
+  baseSpeed: 55,
+  speedPerWave: 8,
+  maxSpeed: 170,
 };
 
 export const ORE = {
   radius: 7,
-  score: 10,
+  score: 15,
   life: 9, // seconds before it blinks out
-  magnetRadius: 90, // ore drifts toward the ship inside this range
-  magnetSpeed: 170,
+  magnetRadius: 110, // ore drifts toward the ship inside this range
+  magnetSpeed: 190,
 };
 
 export const DRONE = {
   radius: 13,
   hp: 2,
-  score: 150,
-  speed: 95,
-  fireCooldown: 2.2,
-  orbSpeed: 170,
+  score: 200,
+  speed: 105,
+  fireCooldown: 2.0,
+  orbSpeed: 180,
   orbRadius: 5,
 };
 
 export const WAVES = {
   // asteroids per wave, drones per wave (drones start at wave 2)
-  asteroids: (wave) => 5 + wave * 2,
+  asteroids: (wave) => 8 + wave * 3,
   drones: (wave) => (wave < 2 ? 0 : Math.min(1 + Math.floor((wave - 2) / 2), 5)),
   betweenWaves: 2.5, // seconds of banner between waves
 };
@@ -83,6 +83,6 @@ export const COLORS = {
 };
 
 export const SCORE = {
-  ore: 10,
-  drone: 150,
+  ore: 15,
+  drone: 200,
 };

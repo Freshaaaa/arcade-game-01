@@ -163,7 +163,7 @@ export function updateWorld(world, dt) {
     if (world.spawnTimer <= 0) {
       spawnAsteroid(world);
       world.spawnQueue--;
-      world.spawnTimer = Math.max(0.25, 0.9 - world.wave * 0.05);
+      world.spawnTimer = Math.max(0.2, 0.45 - world.wave * 0.03);
     }
   }
   if (world.dronesQueued > 0 && world.asteroids.length > 0) {

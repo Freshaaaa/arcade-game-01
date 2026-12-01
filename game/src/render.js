@@ -247,6 +247,87 @@ export function render(ctx, world) {
   drawBackground(ctx, world.time);
 
   if (world.state === 'title') {
+    // Attract mode: drifting rocks, ore and a fly-by ship behind the title,
+    // so the first screenshot already shows the game, not just text.
+    const t = world.time;
+    const decor = [
+      { x: 150 + 30 * Math.sin(t * 0.11), y: 120 + 20 * Math.cos(t * 0.09), r: 34, rot: t * 0.05 },
+      { x: 800 + 24 * Math.sin(t * 0.07 + 2), y: 150 + 18 * Math.cos(t * 0.08), r: 24, rot: -t * 0.07 },
+      { x: 720 + 28 * Math.sin(t * 0.09 + 4), y: 500 + 16 * Math.cos(t * 0.06), r: 38, rot: t * 0.04 },
+      { x: 130 + 20 * Math.sin(t * 0.08 + 1), y: 480 + 22 * Math.cos(t * 0.1), r: 16, rot: -t * 0.09 },
+      { x: 480 + 40 * Math.sin(t * 0.05 + 3), y: 90 + 14 * Math.cos(t * 0.07), r: 14, rot: t * 0.11 },
+    ];
+    for (const d of decor) {
+      ctx.save();
+      ctx.translate(d.x, d.y);
+      ctx.rotate(d.rot);
+      ctx.beginPath();
+      for (let i = 0; i < 9; i++) {
+        const ang = (i / 9) * Math.PI * 2;
+        const rr = d.r * (0.82 + 0.18 * Math.sin(i * 2.7));
+        const px = Math.cos(ang) * rr;
+        const py = Math.sin(ang) * rr;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = COLORS.asteroidFill;
+      ctx.fill();
+      ctx.strokeStyle = COLORS.asteroidEdge;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+    // A few green ore gems drifting.
+    for (const [ox, oy] of [[300, 170], [660, 220], [560, 520], [240, 400]]) {
+      const bx = ox + 12 * Math.sin(t * 0.6 + ox);
+      const by = oy + 10 * Math.cos(t * 0.5 + oy);
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(t * 0.4);
+      ctx.fillStyle = COLORS.ore;
+      ctx.beginPath();
+      ctx.moveTo(0, -8);
+      ctx.lineTo(6, 0);
+      ctx.lineTo(0, 8);
+      ctx.lineTo(-6, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = COLORS.oreCore;
+      ctx.beginPath();
+      ctx.moveTo(0, -3.5);
+      ctx.lineTo(2.5, 0);
+      ctx.lineTo(0, 3.5);
+      ctx.lineTo(-2.5, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    // The ship, flying a slow loop across the title.
+    const sx = VIEW.w / 2 + 320 * Math.sin(t * 0.22);
+    const sy = 540 + 40 * Math.sin(t * 0.4);
+    const sa = Math.atan2(40 * 0.4 * Math.cos(t * 0.4), 320 * 0.22 * Math.cos(t * 0.22));
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(sa);
+    ctx.fillStyle = COLORS.shipFlame;
+    ctx.beginPath();
+    ctx.moveTo(-14, 6);
+    ctx.lineTo(-26, 0);
+    ctx.lineTo(-14, -6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = COLORS.ship;
+    ctx.beginPath();
+    ctx.moveTo(20, 0);
+    ctx.lineTo(-10, 11);
+    ctx.lineTo(-6, 4);
+    ctx.lineTo(-14, 0);
+    ctx.lineTo(-6, -4);
+    ctx.lineTo(-10, -11);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
     drawCenterText(ctx, [
       { text: 'VOID HARVEST', font: 'bold 64px system-ui, sans-serif', color: COLORS.hud, gap: 76 },
       { text: 'Mine the rocks. Dodge the drones. Don\'t die.', font: '20px system-ui, sans-serif', color: COLORS.hudDim, gap: 44 },
