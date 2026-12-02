@@ -1,0 +1,17 @@
+[2026-12-02T11:50:45.234Z] [server:err] (node:2916) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-02T11:50:45.258Z] [server:err] (node:2916) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/makefun/arcade-game-01/serve.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/makefun/package.json.
+[2026-12-02T11:50:45.258Z] [server] VOID HARVEST at http://localhost:8080
+Shots: ?shot=title | ?shot=play | ?shot=chaos | ?shot=over
+[2026-12-02T11:50:49.171Z] PASS title screen loads, canvas 960x640
+[2026-12-02T11:50:49.334Z] shot 1-title.png saved
+[2026-12-02T11:50:50.519Z] shot 2-play.png saved
+[2026-12-02T11:50:51.625Z] shot 3-chaos.png saved
+[2026-12-02T11:50:52.669Z] shot 4-gameover.png saved
+[2026-12-02T11:50:56.632Z] PASS live play: no crash after 3s of flying + firing
+[2026-12-02T11:50:56.761Z] shot 5-live.png saved (extra, for my own check)
+[2026-12-02T11:50:56.762Z] PASS zero JS errors across all loads
+[2026-12-02T11:50:56.943Z] 
+=== 3/3 checks passed ===

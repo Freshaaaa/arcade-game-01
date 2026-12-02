@@ -1,0 +1,23 @@
+[2026-12-02T11:50:57.590Z] [server:err] (node:3234) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-02T11:50:57.618Z] [server:err] (node:3234) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/makefun/arcade-game-01/serve.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/makefun/package.json.
+[2026-12-02T11:50:57.619Z] [server] VOID HARVEST at http://localhost:8080
+Shots: ?shot=title | ?shot=play | ?shot=chaos | ?shot=over
+[2026-12-02T11:51:01.204Z] shot live-0s.png — score 0, wave 1, lives 3, ore 0, rocks 0
+[2026-12-02T11:51:08.353Z] shot live-7s.png — score 344, wave 1, lives 3, ore 6, rocks 5
+[2026-12-02T11:51:15.418Z] shot live-14s.png — score 472, wave 1, lives 3, ore 10, rocks 5
+[2026-12-02T11:51:22.400Z] shot live-21s.png — score 658, wave 1, lives 3, ore 14, rocks 7
+[2026-12-02T11:51:29.419Z] shot live-28s.png — score 896, wave 1, lives 3, ore 18, rocks 9
+[2026-12-02T11:51:36.522Z] shot live-35s.png — score 896, wave 1, lives 2, ore 18, rocks 9
+[2026-12-02T11:51:43.545Z] shot live-42s.png — score 896, wave 1, lives 2, ore 18, rocks 9
+[2026-12-02T11:51:46.112Z] FINAL — state playing, score 936, wave 1, lives 2, ore 18, rocks 10, drones 
+[2026-12-02T11:51:46.243Z] PASS game runs and stays playable — score 936, wave 1
+[2026-12-02T11:51:46.244Z] PASS score actually grows — score 936
+[2026-12-02T11:51:46.244Z] PASS wave 1 cleared or reached wave 2 — maxWave 1, rocks 10
+[2026-12-02T11:51:46.244Z] PASS ore collected — ore 18
+[2026-12-02T11:51:46.244Z] PASS survived at least 20s or died fighting — state playing
+[2026-12-02T11:51:46.244Z] PASS zero JS errors during live play
+[2026-12-02T11:51:46.448Z] 
+=== 6/6 checks passed ===
