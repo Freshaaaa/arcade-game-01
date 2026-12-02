@@ -10,7 +10,7 @@ export const SHIP = {
   drag: 0.86, // velocity kept per frame at 60fps
   maxSpeed: 340,
   fireCooldown: 0.16, // seconds between laser bolts
-  invulnTime: 2.0, // seconds of shield after a hit
+  invulnTime: 2.5, // seconds of shield after a hit
   startLives: 3,
 };
 
@@ -36,7 +36,7 @@ export const ORE = {
   radius: 7,
   score: 15,
   life: 9, // seconds before it blinks out
-  magnetRadius: 110, // ore drifts toward the ship inside this range
+  magnetRadius: 140, // ore drifts toward the ship inside this range
   magnetSpeed: 190,
 };
 
@@ -44,8 +44,8 @@ export const DRONE = {
   radius: 13,
   hp: 2,
   score: 200,
-  speed: 105,
-  fireCooldown: 2.0,
+  speed: 92,
+  fireCooldown: 2.6,
   orbSpeed: 180,
   orbRadius: 5,
 };

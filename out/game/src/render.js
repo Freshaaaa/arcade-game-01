@@ -224,6 +224,14 @@ function drawHud(ctx, world) {
   ctx.fillStyle = COLORS.hudDim;
   ctx.font = 'bold 11px system-ui, sans-serif';
   ctx.fillText(`ORE ${world.oreCollected}`, VIEW.w - pad, 52);
+
+  // Bottom strip: run totals, so the HUD stays dense with numbers.
+  const mins = Math.floor(world.time / 60);
+  const secs = Math.floor(world.time % 60).toString().padStart(2, '0');
+  ctx.textAlign = 'center';
+  ctx.fillStyle = COLORS.hudDim;
+  ctx.font = 'bold 12px system-ui, sans-serif';
+  ctx.fillText(`ROCKS ${world.asteroidsDestroyed}   •   DRONES ${world.dronesDestroyed}   •   TIME ${mins}:${secs}`, VIEW.w / 2, VIEW.h - 14);
 }
 
 function drawCenterText(ctx, lines, y0) {

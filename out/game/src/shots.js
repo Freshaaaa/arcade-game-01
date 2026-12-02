@@ -50,9 +50,9 @@ export function applyShot(world, name) {
     world.state = 'playing';
     startWave(world, 4);
     world.bannerTimer = 0;
-    world.score = 8740;
-    world.oreCollected = 96;
-    world.combo = 4;
+    world.score = 12480;
+    world.oreCollected = 132;
+    world.combo = 5;
     world.comboTimer = 2.0;
     world.ship.x = VIEW.w * 0.42;
     world.ship.y = VIEW.h * 0.6;
@@ -64,7 +64,7 @@ export function applyShot(world, name) {
     const d1 = makeDrone(4); d1.x = 640; d1.y = 180; world.drones.push(d1);
     const d2 = makeDrone(4); d2.x = 300; d2.y = 240; world.drones.push(d2);
     const d3 = makeDrone(4); d3.x = 820; d3.y = 420; world.drones.push(d3);
-    for (const [x, y] of [[460, 320], [540, 400], [430, 440], [600, 330], [380, 360], [660, 380], [500, 480]]) {
+    for (const [x, y] of [[460, 320], [540, 400], [430, 440], [600, 330], [380, 360], [660, 380], [500, 480], [480, 260], [620, 460]]) {
       world.ores.push(makeOre(x, y));
     }
     world.orbs.push({ x: 560, y: 300, vx: -60, vy: 90, life: 4 });
